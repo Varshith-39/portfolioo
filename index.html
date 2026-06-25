@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Challa Sai Varshith | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f7fc;
+    color:#333;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+
+.navbar{
+    background:#222;
+    color:white;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 60px;
+}
+
+.logo h2{
+    color:white;
+}
+
+.logo p{
+    color:#bbb;
+    font-size:14px;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+    font-size:14px;
+}
+
+.nav-links a:hover{
+    color:#00c6ff;
+}
+
+.hero-section{
+    min-height:100vh;
+    background:linear-gradient(-45deg,
+    #0f2027,
+    #203a43,
+    #2c5364,
+    #00c6ff);
+
+    background-size:400% 400%;
+    animation:gradientBG 10s ease infinite;
+
+    color:white;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:120px 80px;
+}
+.typing{
+    overflow:hidden;
+    border-right:3px solid white;
+    white-space:nowrap;
+    width:0;
+    animation:typing 4s steps(100, end) forwards,
+              blink .8s infinite;
+}
+
+@keyframes typing{
+    from{width:0;}
+    to{width:100%;}
+}
+
+@keyframes blink{
+    40%{
+        border-color:transparent;
+    }
+}
+.card{
+    background:white;
+    padding:25px;
+    margin:20px 0;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.5s;
+
+    animation:slideUp 1s ease;
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+@keyframes gradientBG{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+.hero-text{
+    width:50%;
+}
+
+.hero-text h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+.hero-buttons a{
+    display:inline-block;
+    text-decoration:none;
+    background:#007BFF;
+    color:white;
+    padding:15px 30px;
+    border-radius:30px;
+    margin-right:15px;
+    transition:0.4s;
+}
+
+.hero-buttons a:hover{
+    transform:translateY(-8px) scale(1.05);
+    background:#00c6ff;
+    box-shadow:0 10px 25px rgba(0,198,255,0.5);
+}
+
+.hero-image img{
+    width:350px;
+    height:450px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    transition:0.5s;
+}
+
+.hero-image img{
+    width:350px;
+    height:450px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    animation:float 4s ease-in-out infinite;
+    transition:0.5s;
+}
+
+.hero-image img:hover{
+    transform:scale(1.08);
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+section{
+    padding:80px 10%;
+}
+
+section h2{
+    text-align:center;
+    margin-bottom:40px;
+    color:#007BFF;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    margin:20px 0;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.skill{
+    margin-bottom:25px;
+}
+
+.bar{
+    width:100%;
+    height:12px;
+    background:#ddd;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.contact-card p{
+    margin:15px 0;
+    font-size:18px;
+}
+
+.contact-card a{
+    color:#007BFF;
+    text-decoration:none;
+}
+
+form{
+    margin-top:30px;
+}
+
+form input,
+form textarea{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+}
+
+form button{
+    background:#007BFF;
+    color:white;
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+footer{
+    text-align:center;
+    background:#222;
+    color:white;
+    padding:30px;
+}
+
+@media(max-width:900px){
+
+.hero-section{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-text{
+    width:100%;
+}
+
+.hero-image img{
+    margin-top:40px;
+    width:280px;
+    height:350px;
+}
+
+.navbar{
+    flex-direction:column;
+}
+
+.nav-links{
+    margin-top:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+#skills .card {
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+#skills h3 {
+    color: #007BFF;
+    margin-bottom: 15px;
+}
+
+#skills ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+#skills ul li {
+    background: #f4f7fc;
+    margin: 10px 0;
+    padding: 12px 15px;
+    border-left: 5px solid #007BFF;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+#skills ul li:hover {
+    transform: translateX(10px);
+    background: #eaf4ff;
+}
+
+
+@keyframes blink{
+    50%{
+        border-color:transparent;
+    }
+}
+section{
+    padding:80px 10%;
+    animation:fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo">
+<h2>Challa Sai Varshith</h2>
+<p>Web Developer</p>
+</div>
+
+<ul class="nav-links">
+<li><a href="#home">HOME</a></li>
+<li><a href="#about">ABOUT</a></li>
+<li><a href="#skills">SKILLS</a></li>
+<li><a href="#education">EDUCATION</a></li>
+<li><a href="#projects">PROJECTS</a></li>
+<li><a href="#contact">CONTACT</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+<section class="hero-section" id="home">
+
+<div class="hero-text">
+
+<h1>CHALLA SAI VARSHITH</h1>
+
+<p class="typing">
+I am a passionate Web Developer and Computer Science Engineering at Information Technology undergraduate at Malla Reddy University.
+</p>
+
+<div class="hero-buttons">
+<a href="#contact">Hire Me</a>
+<a href="resume.pdf" download>Download Resume</a>
+</div>
+
+</div>
+
+<div class="hero-image">
+<img src="profile.png.jpeg" alt="Profile Photo">
+</div>
+
+</section>
+
+<section id="about">
+
+<h2>About Me</h2>
+
+<div class="card">
+<p>
+I'm Challa Sai Varshith, a passionate Web Developer with a strong foundation in HTML, CSS, JavaScript, Java, Python, C and have basic knowledge in C++ also. Currently pursuing my Bachelor's degree in Information Technology at Malla Reddy University. I enjoy transforming ideas into elegant and efficient web solutions.I am a quick learner and a good team player, always eager to take on new challenges and contribute to innovative projects. My goal is to create impactful digital experiences that make a difference.
+</p>
+</div>
+
+</section>
+
+<section id="skills">
+
+    <h2>My Skills</h2>
+
+    <div class="card">
+        <h3>Frontend Development</h3>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>React JS</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Backend Development</h3>
+        <ul>
+            <li>Node JS</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Programming Languages</h3>
+        <ul>
+            <li>Python</li>
+            <li>Java</li>
+            <li>C</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Soft Skills</h3>
+        <ul>
+            <li>Quick Learner</li>
+            <li>Decision Making</li>
+            <li>Communication</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Languages Known</h3>
+        <ul>
+            <li>Telugu</li>
+            <li>English</li>
+            <li>Hindi</li>
+        </ul>
+    </div>
+
+</section>
+
+<section id="education">
+
+<h2>Education</h2>
+
+<div class="card">
+<h3>Bachelor of Science in Information Technology</h3>
+<p>Malla Reddy University, Hyderabad</p>
+<p>2023 - 2027</p>
+</div>
+
+<div class="card">
+<h3>Intermediate Education</h3>
+<p>Narayana Junior College, Hyderabad</p>
+<p>2021 - 2023</p>
+</div>
+
+<div class="card">
+<h3>Secondary Education</h3>
+<p>Srujana High School, Suryapet</p>
+<p>2020 - 2021</p>
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2>Projects</h2>
+
+<div class="card">
+<h3>ZEE 5</h3>
+<p>HTML, CSS, Python are used and in this we had tried to remove the ads for the unsubscribed members for ZEE5. In this we had tried to give the best quality content to the users. And has the ability to provide a seamless viewing experience.</p>
+</div>
+
+<div class="card">
+<h3>TECH FORWARD LEARNING</h3>
+<p>HTML, CSS, JavaScript, Java are used in this project. This application is used mostly for B.Tech students to enhance their learning experience. And has the ability to provide a comprehensive learning platform. In this they will have access to a wide range of educational resources and interactive learning tools.</p>
+</div>
+
+<div class="card">
+<h3>FARE WISE</h3>
+<p>HTML, CSS For Frontend Development. We used Data Analytics to analyze travel data and provide insights. And the main theme of the project is to provide users with the best travel deals and information and it saves the users time for comparing all the fares from all the different apps like rapido, ola, uber.</p>
+</div>
+
+
+</section>
+
+<section id="contact">
+
+<h2>Contact Me</h2>
+
+<div class="card contact-card">
+
+<p><strong>Email:</strong>
+<a href="mailto:varshithsai341@gmail.com">
+varshithsai341@gmail.com
+</a></p>
+
+<p><strong>Phone:</strong> +91 7416557120</p>
+
+<p><strong>GitHub:</strong>
+<a href="https://github.com/Varshith-39" target="_blank">
+github.com/Varshith-39
+</a></p>
+
+<p><strong>LinkedIn:</strong>
+<a href="https://www.linkedin.com/in/sai-varshith-challa-12b039375" target="_blank">
+LinkedIn Profile
+</a></p>
+
+</div>
+
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<input type="text" placeholder="Subject">
+<textarea rows="5" placeholder="Your Message"></textarea>
+
+<button type="submit">Send Message</button>
+</form>
+
+</section>
+
+<footer>
+<p>&copy; 2026 Challa Sai Varshith. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
